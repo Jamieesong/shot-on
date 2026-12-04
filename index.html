@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shot On</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a digicam zine, the scrapbook pages people make for their cameras
+   IDEA: your photo sits on the back screen of a digicam, then gets a spec sheet like a camera collage
+   PICTURE: a drawn digicam back with the photo on its LCD, plus a paint-chip card of its color
+   COLOUR and TYPE: grainy paper, black body, rust frames, olive card; Archivo Black names, Courier Prime specs, spaced lowercase labels
+   LAYOUT: one phone column, collage overlaps, slight tilts */
+:root{color-scheme:light;--paper:#e9e5dc;--ink:#151413;--soft:#5a554c;--rust:#9b3a1e;--olive:#d3cc97;--stamp:#ff8a2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;background:#d9d4c9}
+.app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;margin:0;line-height:.95;letter-spacing:-1px;text-wrap:balance}
+.mono{font-family:"Courier Prime",ui-monospace,monospace}
+.lbl{font-size:14px;letter-spacing:.28em;color:var(--rust);text-transform:lowercase}
+.lbl::before{content:"✷ ";letter-spacing:0}
+button,.btn{font:500 16px "DM Sans",sans-serif;min-height:50px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--stamp);outline-offset:3px}
+.step{display:none;flex:1;flex-direction:column;gap:20px;padding:8px 22px 30px}.step.on{display:flex}
+.small{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:20px 22px 6px}
+.top b{font:16px "Archivo Black",sans-serif;letter-spacing:.32em}
+.top span{font-size:13px;letter-spacing:.2em;color:var(--soft)}
+</style>
+<header class="top"><b>shot on</b><span>digicam look finder</span></header>
+
+<style>
+.cam{position:relative;background:#121212;border-radius:22px;padding:16px;display:grid;grid-template-columns:1fr 74px;gap:14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 18px 30px -18px rgba(0,0,0,.55)}
+.cam.silver{background:linear-gradient(160deg,#f2f2ef,#cfcfcb);box-shadow:inset 0 2px 0 #fff,0 18px 30px -18px rgba(0,0,0,.45)}
+.lcd{position:relative;aspect-ratio:4/3;background:#1c1d1f;border-radius:8px;overflow:hidden;border:3px solid #2b2b2d}
+.lcd img{width:100%;height:100%;object-fit:cover;display:block}
+.lcd .brand{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font:700 11px "DM Sans";letter-spacing:.25em;color:#aaa}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px}
+.ctl i{display:block;width:38px;height:14px;border-radius:7px;background:#2b2b2d}
+.cam.silver .ctl i{background:#bdbdb8}
+.pad{width:66px;height:66px;border-radius:50%;background:#2b2b2d;display:grid;place-items:center;margin-top:4px}
+.pad span{width:28px;height:28px;border-radius:50%;background:#111;color:#999;font:700 10px "DM Sans";display:grid;place-items:center}
+.cam.silver .pad{background:#bdbdb8}.cam.silver .pad span{background:#e6e6e2;color:#555}
+.rec{width:12px;height:12px;border-radius:50%;background:#d7311b}
+.date{position:absolute;right:10px;bottom:6px;font:26px/1 VT323,monospace;color:var(--stamp);text-shadow:0 0 6px rgba(255,138,42,.7)}
+.scan{position:absolute;left:0;right:0;height:30%;background:linear-gradient(transparent,rgba(255,138,42,.4),transparent);animation:scan 1.2s ease-in-out infinite alternate}
+@keyframes scan{from{top:-30%}to{top:100%}}
+</style>
+
+<style>
+.drop{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d8d8d8;cursor:pointer;padding:12px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .t{font:22px/1 VT323,monospace;color:var(--stamp)}
+.drop.hover{background:#26272a}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
+.frames button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.frames img{width:100%;aspect-ratio:4/3;object-fit:cover;border:3px solid var(--rust);display:block}
+.frames span{font:13px "Courier Prime",monospace;color:var(--rust)}
+.frames button:focus-visible img{outline:3px solid var(--stamp)}
+</style>
+<section class="step on" id="s-upload" aria-label="Upload">
+  <div>
+    <p class="lbl" style="margin:6px 0 10px">step one</p>
+    <h1 style="font-size:46px">What was this shot on?</h1>
+  </div>
+  <div class="cam" style="margin-bottom:12px">
+    <div class="lcd">
+      <label class="drop" id="drop"><input type="file" id="file" accept="image/*" aria-label="Choose a photo">
+        <div><div class="t">▶ PLAY</div><p style="margin:8px 0 2px;font-weight:500;color:#eee">Tap to add a photo</p><p style="margin:0;font-size:13px;color:#999">screenshots from Instagram work too</p></div>
+      </label>
+      <span class="brand">SHOT ON</span>
+    </div>
+    <div class="ctl" aria-hidden="true"><span class="rec"></span><i></i><i></i><div class="pad"><span>OK</span></div><i></i></div>
+  </div>
+  <div>
+    <p class="lbl" style="margin:0 0 12px">or try a camera roll sample</p>
+    <div class="frames" id="samples"></div>
+  </div>
+</section>
+
+<style>
+.specs{margin:0;padding:0;list-style:none;font:16px/1.6 "Courier Prime",monospace}
+.specs b{font-weight:700}
+.specs li{opacity:0;animation:in .4s ease-out forwards}
+@keyframes in{to{opacity:1}}
+</style>
+<section class="step" id="s-read" aria-label="Analyzing" aria-live="polite">
+  <div><p class="lbl" style="margin:6px 0 10px">developing</p><h1 style="font-size:40px">Reading the look…</h1></div>
+  <div class="cam silver"><div class="lcd"><img id="r-img" alt="Your photo"><div class="scan"></div><span class="date" id="r-date"></span></div>
+    <div class="ctl" aria-hidden="true"><span class="rec"></span><i></i><i></i><div class="pad"><span>OK</span></div><i></i></div></div>
+  <p class="small mono" style="margin:0" id="r-status">Loading the model…</p>
+  <ul class="specs" id="r-tags"></ul>
+</section>
+
+<style>
+.hero{position:relative;padding-bottom:96px}
+.chip{position:absolute;left:-4px;bottom:0;width:150px;background:#faf9f5;padding:8px 8px 10px;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transform:rotate(-3deg)}
+.chip .sw{height:88px;background:#777}
+.chip b{display:block;font:15px "Archivo Black",sans-serif;margin-top:8px;letter-spacing:0}
+.chip span{font:12px "Courier Prime",monospace}
+.pct{position:absolute;right:4px;bottom:4px;font:64px/1 "Archivo Black",sans-serif;letter-spacing:-2px}
+.bar{height:6px;background:rgba(0,0,0,.12)}.bar i{display:block;height:100%;width:0;background:var(--rust);transition:width .9s ease-out}
+.rest{font:15px/1.9 "Courier Prime",monospace;margin:0;padding:0;list-style:none}
+.rest li{display:flex;justify-content:space-between;border-top:1px dashed rgba(0,0,0,.3)}
+</style>
+<section class="step" id="s-family" aria-label="Camera family">
+  <div class="hero">
+    <div class="cam"><div class="lcd"><img id="f-img" alt="Your photo"><span class="date" id="f-date"></span></div>
+      <div class="ctl" aria-hidden="true"><span class="rec"></span><i></i><i></i><div class="pad"><span>OK</span></div><i></i></div></div>
+    <div class="chip"><div class="sw" id="f-sw"></div><b>SHOT ON</b><span id="f-hex"></span></div>
+    <div class="pct" id="f-pct"></div>
+  </div>
+  <div>
+    <p class="lbl" style="margin:0 0 8px">looks most like</p>
+    <h2 style="font-size:52px" id="f-name"></h2>
+    <div class="bar" style="margin-top:14px"><i id="f-bar"></i></div>
+  </div>
+  <ul class="specs" id="f-cap"></ul>
+  <p style="margin:0;color:var(--soft)" id="f-blurb"></p>
+  <div><p class="lbl" style="margin:0 0 6px">also close</p><ul class="rest" id="f-rest"></ul></div>
+  <button id="go-models">See the 3 closest cameras</button>
+</section>
+
+<style>
+.models{display:flex;flex-direction:column;gap:30px}
+.m{display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:center}
+.m:nth-child(even){grid-template-columns:1fr 44%}
+.m:nth-child(even) .ph{order:2;transform:rotate(2.5deg)}
+.m .ph{transform:rotate(-2.5deg)}
+.m img{width:100%;aspect-ratio:4/3;object-fit:cover;border:4px solid var(--rust);display:block;background:#ccc}
+.m h3{font-size:24px;letter-spacing:-.5px}
+.m .n{font:24px/1 VT323,monospace;color:var(--rust);display:block;margin-bottom:6px}
+.m p{margin:8px 0 0;font:14px/1.5 "Courier Prime",monospace}
+.m a{color:var(--ink)}
+.note{background:var(--olive);padding:14px 16px;font-size:13px;transform:rotate(-1deg)}
+.actions{display:flex;gap:10px}.actions>*{flex:1}
+</style>
+<section class="step" id="s-models" aria-label="Top 3 cameras">
+  <div><p class="lbl" style="margin:6px 0 10px" id="m-fam"></p><h1 style="font-size:42px">Shoot this look with</h1></div>
+  <div class="models" id="m-list"></div>
+  <p class="note">Sample shots from Wikimedia Commons (free licenses). Demo build trained on about 2,200 photo crops, so treat the match as a starting point.</p>
+  <div class="actions"><button class="ghost" id="back-fam">Back</button><button id="again">New photo</button></div>
+</section>
+
+<p id="err" role="alert" style="display:none;margin:0 22px 22px;color:var(--rust);font-weight:500"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script>
+{
+const FAM = {
+  sony_cybershot: {name:"Sony Cyber-shot", blurb:"Sony’s point-and-shoot line, from the everyday W series to the touchscreen N series.",
+    models:[["Cyber-shot DSC-W30","sony-dsc-w30","https://commons.wikimedia.org/wiki/File:0482_-_Palermo_-_Cattedrale_-_Foto_Giovanni_Dall%27Orto_28-Sept-2006.jpg"],
+            ["Cyber-shot DSC-W55","sony-dsc-w55","https://commons.wikimedia.org/wiki/File:-babiesgolden.JPG"],
+            ["Cyber-shot DSC-N2","sony-dsc-n2","https://commons.wikimedia.org/wiki/File:08915_at_Colne_Valley_Railway.jpg"]]},
+  canon_ixus: {name:"Canon IXUS", blurb:"Canon’s slim pocket compacts (sold as PowerShot ELPH in the US). A go-to for the classic flash-and-go digicam feel.",
+    models:[["IXUS 70","canon-digital-ixus-70","https://commons.wikimedia.org/wiki/File:1170_Sacramento_Street,_San_Francisco_(December_2007).jpg"],
+            ["IXUS 60","canon-digital-ixus-60","https://commons.wikimedia.org/wiki/File:1100_Jahre_alte_Platane_in_Ohrid,_Makedonien.JPG"],
+            ["IXUS 870 IS","canon-digital-ixus-870-is","https://commons.wikimedia.org/wiki/File:1_Hanover_Square_002.JPG"]]},
+  fuji_finepix: {name:"Fujifilm FinePix", blurb:"Fuji’s everyday point-and-shoots. People often reach for them for Fuji’s own take on color.",
+    models:[["FinePix J10","fujifilm-finepix-j10","https://commons.wikimedia.org/wiki/File:2_pulk_art3a.JPG"],
+            ["FinePix Z10fd","fujifilm-finepix-z10fd","https://commons.wikimedia.org/wiki/File:2012_Wien_0019_(6836135555).jpg"],
+            ["FinePix A350","fujifilm-finepix-a350","https://commons.wikimedia.org/wiki/File:Acknowledgement_plaque,_Merced_County_Veterans_Memorial,_California_-_20060409.jpg"]]},
+  nikon_coolpix: {name:"Nikon Coolpix", blurb:"Nikon’s long-running compact line, from tiny pocket cams to big-zoom bridge cameras.",
+    models:[["Coolpix L820","nikon-coolpix-l820","https://commons.wikimedia.org/wiki/File:003_Великомучениця_Віра,_Надія,_Любов_та_матір_Софія.JPG"],
+            ["Coolpix L310","nikon-coolpix-l310","https://commons.wikimedia.org/wiki/File:Alin_Gomoi.JPG"],
+            ["Coolpix B600","nikon-coolpix-b600","https://commons.wikimedia.org/wiki/File:160_LO_Warszawa.jpg"]]}
+};
+const SAMPLES=["canon-digital-ixus-70","sony-dsc-w30","fujifilm-finepix-z10fd","nikon-coolpix-l310","canon-digital-ixus-870-is","sony-dsc-n2","fujifilm-finepix-j10","nikon-coolpix-b600"];
+const $=id=>document.getElementById(id);
+const steps=["s-upload","s-read","s-family","s-models"];
+const show=id=>{steps.forEach(s=>$(s).classList.toggle("on",s===id));window.scrollTo(0,0)};
+const err=msg=>{$("err").textContent=msg;$("err").style.display=msg?"block":"none"};
+const famOf=label=>FAM[label]||{name:label.replace(/_/g," "),blurb:"",models:[]};
+const brandOf=f=>f.name.split(" ")[0];
+const d=new Date();const stamp=`'${String(d.getFullYear()).slice(2)} ${d.getMonth()+1} ${d.getDate()}`;
+
+let modelP=null;
+const loadScript=src=>new Promise((ok,no)=>{if(window.TM_WEIGHTS)return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function loadModel(){
+  const [mj,md]=await Promise.all(["model/model.json","model/metadata.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.blob()})));
+  await loadScript("model/weights.js");
+  const bin=Uint8Array.from(atob(window.TM_WEIGHTS),c=>c.charCodeAt(0));
+  return tmImage.loadFromFiles(new File([mj],"model.json"),new File([bin],"weights.bin"),new File([md],"metadata.json"));
+}
+const getModel=()=>modelP||(modelP=loadModel().catch(e=>{modelP=null;throw e}));
+
+$("samples").innerHTML=SAMPLES.map((s,i)=>`<button type="button" data-s="${s}" aria-label="Try sample photo ${i+1}"><img src="samples/${s}.jpg" alt=""><span>(${i+1})</span></button>`).join("");
+$("samples").addEventListener("click",e=>{const b=e.target.closest("button");if(b)start(`samples/${b.dataset.s}.jpg`)});
+$("file").addEventListener("change",e=>{const f=e.target.files[0];if(f)readFile(f);e.target.value=""});
+const drop=$("drop");
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("hover")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove("hover")));
+drop.addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)readFile(f)});
+function readFile(f){if(!f.type.startsWith("image/")){err("That file isn’t an image. Try a JPG or PNG.");return}const r=new FileReader();r.onload=()=>start(r.result);r.readAsDataURL(f)}
+
+function look(img){
+  const c=document.createElement("canvas");c.width=c.height=48;const x=c.getContext("2d");x.drawImage(img,0,0,48,48);
+  const p=x.getImageData(0,0,48,48).data;let R=0,G=0,B=0,L=[],S=0;
+  for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2];R+=r;G+=g;B+=b;const l=.299*r+.587*g+.114*b;L.push(l);const mx=Math.max(r,g,b),mn=Math.min(r,g,b);S+=mx?(mx-mn)/mx:0}
+  const n=L.length;R/=n;G/=n;B/=n;S/=n;const mean=L.reduce((a,b)=>a+b,0)/n;const sd=Math.sqrt(L.reduce((a,b)=>a+(b-mean)**2,0)/n);
+  const hex="#"+[R,G,B].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
+  return {hex,rows:[["tone",R-B>12?"warm":B-R>12?"cool":"neutral"],["exposure",mean>150?"bright":mean<85?"dark, moody":"mid"],["contrast",sd>62?"high":sd<38?"soft":"balanced"],["color",S>.42?"saturated":S<.2?"muted":"natural"]]};
+}
+const specRows=(el,rows)=>{el.innerHTML="";rows.forEach(([k,v],i)=>{const li=document.createElement("li");li.style.animationDelay=(i*.25)+"s";const b=document.createElement("b");b.textContent=k+": ";li.append(b,v);el.appendChild(li)})};
+
+async function predictCrops(model,img){
+  const w=img.naturalWidth,h=img.naturalHeight,s=Math.floor(Math.min(w,h)/2),sum={};
+  const spots=[[.25,.25],[.75,.25],[.25,.75],[.75,.75]];
+  for(const [fx,fy] of spots){
+    const x=Math.max(0,Math.min(w-s,Math.round(w*fx-s/2))),y=Math.max(0,Math.min(h-s,Math.round(h*fy-s/2)));
+    const c=document.createElement("canvas");c.width=c.height=224;c.getContext("2d").drawImage(img,x,y,s,s,0,0,224,224);
+    for(const p of await model.predict(c)){const k=p.className.trim();sum[k]=(sum[k]||0)+p.probability/spots.length}
+  }
+  return Object.entries(sum).map(([className,probability])=>({className,probability}));
+}
+
+let last=null;
+async function start(src){
+  err("");show("s-read");
+  ["r-img","f-img"].forEach(i=>$(i).src=src);["r-date","f-date"].forEach(i=>$(i).textContent=stamp);
+  $("r-tags").innerHTML="";$("r-status").textContent="loading the model…";
+  const img=$("r-img");
+  try{
+    await (img.complete&&img.naturalWidth?Promise.resolve():new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error("img"))}));
+    const lk=look(img);specRows($("r-tags"),lk.rows);
+    const model=await getModel();
+    $("r-status").textContent="comparing against camera families…";
+    const [preds]=await Promise.all([predictCrops(model,img),new Promise(r=>setTimeout(r,1600))]);
+    preds.sort((a,b)=>b.probability-a.probability);
+    last={preds,lk};renderFamily();show("s-family");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$("f-bar").style.width=Math.round(preds[0].probability*100)+"%"));
+  }catch(e){
+    console.error(e);show("s-upload");
+    err(e.message==="img"?"Couldn’t open that image. Try a JPG or PNG.":"The model didn’t load. Check your connection and try again.");
+  }
+}
+
+function renderFamily(){
+  const [top,...rest]=last.preds;const f=famOf(top.className);const pct=Math.round(top.probability*100);
+  $("f-name").textContent=f.name;$("f-pct").textContent=pct+"%";$("f-bar").style.width="0";$("f-blurb").textContent=f.blurb;
+  $("f-sw").style.background=last.lk.hex;$("f-hex").textContent=last.lk.hex.toUpperCase()+" · "+brandOf(f).toLowerCase();
+  specRows($("f-cap"),[["match",pct+"%"],...last.lk.rows]);
+  $("f-rest").innerHTML="";
+  rest.forEach(p=>{const li=document.createElement("li");const a=document.createElement("span");a.textContent=famOf(p.className).name;const b=document.createElement("b");b.textContent=Math.round(p.probability*100)+"%";li.append(a,b);$("f-rest").appendChild(li)});
+}
+
+$("go-models").addEventListener("click",()=>{
+  const top=last.preds[0];const f=famOf(top.className);
+  $("m-fam").textContent=`${f.name} family · ${Math.round(top.probability*100)}% match`;
+  $("m-list").innerHTML="";
+  f.models.forEach(([name,file,src],i)=>{
+    const el=document.createElement("article");el.className="m";
+    el.innerHTML=`<div class="ph"><img alt="Sample photo shot on this camera"></div><div><span class="n">No.${i+1}${i===0?" closest":""}</span><h3></h3><p>sample shot · <a class="src" target="_blank" rel="noopener">source</a><br><a class="buy" target="_blank" rel="noopener">find it used ↗</a></p></div>`;
+    el.querySelector("img").src=`samples/${file}.jpg`;el.querySelector("h3").textContent=`${brandOf(f)} ${name}`;
+    el.querySelector(".src").href=src;el.querySelector(".buy").href=`https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(brandOf(f)+" "+name)}`;
+    $("m-list").appendChild(el);
+  });
+  show("s-models");
+});
+$("back-fam").addEventListener("click",()=>show("s-family"));
+$("again").addEventListener("click",()=>{err("");show("s-upload")});
+getModel().catch(()=>{});
+}
+</script>
+</body>
+</html>
