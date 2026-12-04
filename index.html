@@ -188,15 +188,15 @@ const d=new Date();const stamp=`'${String(d.getFullYear()).slice(2)} ${d.getMont
 let modelP=null;
 const loadScript=src=>new Promise((ok,no)=>{if(window.TM_WEIGHTS)return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 async function loadModel(){
-  const [mj,md]=await Promise.all(["model/model.json","model/metadata.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.blob()})));
-  await loadScript("model/weights.js");
+  const [mj,md]=await Promise.all(["model.json","metadata.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.blob()})));
+  await loadScript("weights.js");
   const bin=Uint8Array.from(atob(window.TM_WEIGHTS),c=>c.charCodeAt(0));
   return tmImage.loadFromFiles(new File([mj],"model.json"),new File([bin],"weights.bin"),new File([md],"metadata.json"));
 }
 const getModel=()=>modelP||(modelP=loadModel().catch(e=>{modelP=null;throw e}));
 
-$("samples").innerHTML=SAMPLES.map((s,i)=>`<button type="button" data-s="${s}" aria-label="Try sample photo ${i+1}"><img src="samples/${s}.jpg" alt=""><span>(${i+1})</span></button>`).join("");
-$("samples").addEventListener("click",e=>{const b=e.target.closest("button");if(b)start(`samples/${b.dataset.s}.jpg`)});
+$("samples").innerHTML=SAMPLES.map((s,i)=>`<button type="button" data-s="${s}" aria-label="Try sample photo ${i+1}"><img src="${s}.jpg" alt=""><span>(${i+1})</span></button>`).join("");
+$("samples").addEventListener("click",e=>{const b=e.target.closest("button");if(b)start(`${b.dataset.s}.jpg`)});
 $("file").addEventListener("change",e=>{const f=e.target.files[0];if(f)readFile(f);e.target.value=""});
 const drop=$("drop");
 ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("hover")}));
@@ -262,7 +262,7 @@ $("go-models").addEventListener("click",()=>{
   f.models.forEach(([name,file,src],i)=>{
     const el=document.createElement("article");el.className="m";
     el.innerHTML=`<div class="ph"><img alt="Sample photo shot on this camera"></div><div><span class="n">No.${i+1}${i===0?" closest":""}</span><h3></h3><p>sample shot · <a class="src" target="_blank" rel="noopener">source</a><br><a class="buy" target="_blank" rel="noopener">find it used ↗</a></p></div>`;
-    el.querySelector("img").src=`samples/${file}.jpg`;el.querySelector("h3").textContent=`${brandOf(f)} ${name}`;
+    el.querySelector("img").src=`${file}.jpg`;el.querySelector("h3").textContent=`${brandOf(f)} ${name}`;
     el.querySelector(".src").href=src;el.querySelector(".buy").href=`https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(brandOf(f)+" "+name)}`;
     $("m-list").appendChild(el);
   });
