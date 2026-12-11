@@ -5,25 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shot On</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Archivo:wdth,wght@62..125,300..700&family=VT323&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a digicam zine, the scrapbook pages people make for their cameras
-   IDEA: your photo sits on the back screen of a digicam, then gets a spec sheet like a camera collage
-   PICTURE: a drawn digicam back with the photo on its LCD, plus a paint-chip card of its color
-   COLOUR and TYPE: grainy paper, black body, rust frames, olive card; Archivo Black names, Courier Prime specs, spaced lowercase labels
-   LAYOUT: one phone column, collage overlaps, slight tilts */
-:root{color-scheme:light;--paper:#e9e5dc;--ink:#151413;--soft:#5a554c;--rust:#9b3a1e;--olive:#d3cc97;--stamp:#ff8a2a}
+/* VOICE: a Y2K gadget sticker sheet, shiny and collectible, organised like a product spread
+   IDEA: your photo plays back on a periwinkle metal digicam surrounded by its era: chrome stars, a CD, a heart charm, a blue system window
+   PICTURE: the periwinkle camera hero with a holographic CD behind it and a dangling chrome heart
+   COLOUR and TYPE: one family only: icy pearl, blue-violet chrome, periwinkle window; Krona One chrome wordmark, Archivo text, VT323 on the LCD
+   LAYOUT: centered hero, numbered spec captions, content framed in lilac windows and pill outlines */
+:root{color-scheme:light;--pearl:#eceff8;--ink:#1c2042;--soft:#5f6587;--hot:#4f5bd5;--deep:#2e3586;--lil2:#eef1fe;--chrome:#c3c8de;--stamp:#ff8a2a;--line:#d2d6e8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;background:#d9d4c9}
-.app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");display:flex;flex-direction:column}
-h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;margin:0;line-height:.95;letter-spacing:-1px;text-wrap:balance}
-.mono{font-family:"Courier Prime",ui-monospace,monospace}
-.lbl{font-size:14px;letter-spacing:.28em;color:var(--rust);text-transform:lowercase}
-.lbl::before{content:"✷ ";letter-spacing:0}
-button,.btn{font:500 16px "DM Sans",sans-serif;min-height:50px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-button.ghost{background:transparent;color:var(--ink)}
-button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--stamp);outline-offset:3px}
-.step{display:none;flex:1;flex-direction:column;gap:20px;padding:8px 22px 30px}.step.on{display:flex}
+body{margin:0;color:var(--ink);font:400 16px/1.5 "Archivo",system-ui,sans-serif;background:#dfe3f1;overflow-x:clip}
+.app{position:relative;max-width:460px;margin:0 auto;min-height:100vh;background:radial-gradient(90% 50% at 50% 18%,#fff 0,var(--pearl) 70%);display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:"Krona One",system-ui,sans-serif;font-weight:400;margin:0;line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
+.chrome{background:linear-gradient(180deg,#f3f5fd 0%,#b2b8db 34%,#3c4273 50%,#d3d8f0 60%,#8088b6 85%,#50578a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 1.5px rgba(30,35,90,.35))}
+.cap{font:600 11px/1.3 "Archivo";font-stretch:110%;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0}
+.cap b{color:var(--ink);font-weight:600;margin-right:6px}
+.oval{display:inline-flex;align-items:center;gap:6px;border:1.2px solid #8e95c0;border-radius:999px;padding:5px 14px;font:600 11px/1.2 "Archivo";letter-spacing:.05em;text-transform:uppercase;color:#3e4470;text-align:center}
+button{font:600 15px "Archivo";font-stretch:110%;letter-spacing:-.01em;min-height:52px;border-radius:999px;border:0;color:var(--ink);padding:10px 22px;cursor:pointer;
+  background:linear-gradient(180deg,#fff 0%,#e1e5f4 46%,#bcc3df 52%,#edf0fa 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.1),0 0 0 1px rgba(90,100,160,.4),0 8px 16px -10px rgba(40,50,120,.55)}
+button.pink{background:linear-gradient(180deg,#eef1ff 0%,#aab4f2 46%,#7e8ae0 52%,#d6dcff 100%);color:#151a52}
+button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--hot);outline-offset:3px}
+a{color:var(--hot)}
+.step{display:none;position:relative;flex:1;flex-direction:column;gap:24px;padding:4px 20px 40px}.step.on{display:flex}
 .small{font-size:13px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -31,147 +35,227 @@ button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--
 <body>
 <div class="app">
 
-<style>
-.top{display:flex;justify-content:space-between;align-items:baseline;padding:20px 22px 6px}
-.top b{font:16px "Archivo Black",sans-serif;letter-spacing:.32em}
-.top span{font-size:13px;letter-spacing:.2em;color:var(--soft)}
-</style>
-<header class="top"><b>shot on</b><span>digicam look finder</span></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c3c8de"/><stop offset=".55" stop-color="#7d84ad"/><stop offset="1" stop-color="#eaedf8"/></linearGradient>
+  <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe5ff"/><stop offset=".5" stop-color="#4f5bd5"/><stop offset="1" stop-color="#c6ceff"/></linearGradient>
+  <symbol id="star" viewBox="0 0 40 40"><path d="M20 1c1.2 9.5 5.6 16.4 19 19-13.4 2.6-17.8 9.5-19 19-1.2-9.5-5.6-16.4-19-19 13.4-2.6 17.8-9.5 19-19z" fill="url(#chr)" stroke="#7d84ad" stroke-width=".8"/></symbol>
+  <symbol id="spark" viewBox="0 0 40 40"><path d="M20 1c1.2 9.5 5.6 16.4 19 19-13.4 2.6-17.8 9.5-19 19-1.2-9.5-5.6-16.4-19-19 13.4-2.6 17.8-9.5 19-19z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="charm" viewBox="0 0 60 120">
+    <g fill="none" stroke="url(#chr)" stroke-width="2.4"><ellipse cx="30" cy="6" rx="5" ry="4"/><ellipse cx="30" cy="16" rx="3" ry="5"/><ellipse cx="30" cy="27" rx="3" ry="5"/><ellipse cx="30" cy="38" rx="3" ry="5"/></g>
+    <path d="M30 104C14 92 6 82 6 68c0-9 7-15 14-15 5 0 8 3 10 7 2-4 5-7 10-7 7 0 14 6 14 15 0 14-8 24-24 36z" fill="none" stroke="url(#chr)" stroke-width="5"/>
+    <path d="M30 104C14 92 6 82 6 68c0-9 7-15 14-15 5 0 8 3 10 7 2-4 5-7 10-7 7 0 14 6 14 15 0 14-8 24-24 36z" fill="none" stroke="#6f76a0" stroke-width=".8"/>
+    <path d="M30 44v8" stroke="url(#chr)" stroke-width="2.4"/><path d="M30 78l-6 7 6 8 6-8z" fill="url(#gem)" stroke="#2e3586" stroke-width=".6"/></symbol>
+</defs></svg>
 
 <style>
-.cam{position:relative;background:#121212;border-radius:22px;padding:16px;display:grid;grid-template-columns:1fr 74px;gap:14px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 18px 30px -18px rgba(0,0,0,.55)}
-.cam.silver{background:linear-gradient(160deg,#f2f2ef,#cfcfcb);box-shadow:inset 0 2px 0 #fff,0 18px 30px -18px rgba(0,0,0,.45)}
-.lcd{position:relative;aspect-ratio:4/3;background:#1c1d1f;border-radius:8px;overflow:hidden;border:3px solid #2b2b2d}
+.top{padding:18px 20px 6px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+.word{display:flex;align-items:center;gap:6px}
+.word b{font:30px/1 "Krona One";letter-spacing:-.06em}
+.word svg{width:22px;height:22px;color:#7d84ad;margin-top:-14px}
+.tags{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+</style>
+<header class="top">
+  <div class="word"><b class="chrome">SHOT ON</b><svg aria-hidden="true"><use href="#spark"/></svg></div>
+  <span class="oval">Digicam<br>look finder</span>
+  <div class="tags"><p class="cap">Color / Contrast / Detail</p><p class="cap">Nostalgia, decoded</p></div>
+</header>
+
+<style>
+.stage{position:relative;padding:30px 6px 18px;margin:0 -4px}
+.cd{position:absolute;right:-34px;top:0;width:170px;height:170px;border-radius:50%;z-index:0;
+  background:radial-gradient(circle,#e8ebf6 0 15px,#aeb5d6 15.5px 17px,transparent 17.5px 32px,rgba(255,255,255,.6) 32.5px 34px,transparent 34.5px),
+  conic-gradient(from 30deg,#e6e9f5,#cdd4fb,#c6e3f7,#eef1fb,#d6d0fa,#bfd0ff,#e2e6fb,#e6e9f5,#cdd4fb,#c6e3f7,#e6e9f5);
+  box-shadow:inset 0 0 0 1px rgba(100,110,160,.35),0 10px 20px -12px rgba(40,50,120,.5)}
+.star{position:absolute;z-index:3;pointer-events:none}
+.s1{width:30px;height:30px;left:6px;top:8px;transform:rotate(-8deg)}
+.s2{width:18px;height:18px;right:30px;bottom:6px}
+.charm{position:absolute;left:-2px;top:62%;width:34px;height:68px;z-index:3;transform:rotate(10deg);transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-6deg)}}
+.camwrap{position:relative;z-index:1;margin-left:18px}
+.cam{position:relative;border-radius:28px;padding:14px 12px 14px 14px;display:grid;grid-template-columns:1fr 86px;gap:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 16%,rgba(255,255,255,0) 80%,rgba(40,50,120,.18) 100%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.02) 1px 2px),
+    linear-gradient(115deg,#dde3f8 0%,#a6b0e6 34%,#8c97da 58%,#c6cdf3 82%,#7f89cf 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(50,60,140,.35),0 26px 36px -24px rgba(30,35,90,.6)}
+.shutter{position:absolute;right:68px;top:-7px;width:46px;height:9px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#f6f7fd,#b3b9d6);box-shadow:inset 0 1px 0 #fff}
+.power{position:absolute;right:128px;top:-4px;width:18px;height:5px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#c9d0f6,#7d87c9)}
+.brandmark{position:absolute;left:22px;bottom:2px;font:9px "Krona One";letter-spacing:-.03em;color:rgba(30,38,110,.55);z-index:2}
+.bez{background:linear-gradient(155deg,#2b2a30 0%,#0e0d11 60%);border-radius:10px;padding:9px;box-shadow:0 0 0 1px rgba(40,50,130,.4),0 1px 0 1px rgba(255,255,255,.55)}
+.lcd{position:relative;aspect-ratio:4/3;background:#383a42;border-radius:2px;overflow:hidden}
 .lcd img{width:100%;height:100%;object-fit:cover;display:block}
-.lcd .brand{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font:700 11px "DM Sans";letter-spacing:.25em;color:#aaa}
-.ctl{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px}
-.ctl i{display:block;width:38px;height:14px;border-radius:7px;background:#2b2b2d}
-.cam.silver .ctl i{background:#bdbdb8}
-.pad{width:66px;height:66px;border-radius:50%;background:#2b2b2d;display:grid;place-items:center;margin-top:4px}
-.pad span{width:28px;height:28px;border-radius:50%;background:#111;color:#999;font:700 10px "DM Sans";display:grid;place-items:center}
-.cam.silver .pad{background:#bdbdb8}.cam.silver .pad span{background:#e6e6e2;color:#555}
-.rec{width:12px;height:12px;border-radius:50%;background:#d7311b}
-.date{position:absolute;right:10px;bottom:6px;font:26px/1 VT323,monospace;color:var(--stamp);text-shadow:0 0 6px rgba(255,138,42,.7)}
-.scan{position:absolute;left:0;right:0;height:30%;background:linear-gradient(transparent,rgba(255,138,42,.4),transparent);animation:scan 1.2s ease-in-out infinite alternate}
-@keyframes scan{from{top:-30%}to{top:100%}}
+.lcd::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.16),transparent 40%);pointer-events:none;z-index:3}
+.osd{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:5px 7px;font:17px/1 VT323,monospace;color:#f3fff3;text-shadow:0 0 3px rgba(0,0,0,.8);pointer-events:none;z-index:2}
+.bat{display:inline-block;width:19px;height:10px;border:1.5px solid currentColor;border-radius:2px;position:relative;margin-left:5px;vertical-align:-1px}
+.bat::before{content:"";position:absolute;inset:1px 6px 1px 1px;background:currentColor}
+.res{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:baseline;padding:18px 8px 5px;background:linear-gradient(transparent,rgba(0,0,0,.72));font:21px/1 VT323,monospace;color:#fff;z-index:2}
+.res b{font-weight:400;color:#c3cbff}
+.date{position:absolute;right:8px;bottom:5px;font:23px/1 VT323,monospace;color:var(--stamp);text-shadow:0 0 6px rgba(255,138,42,.7);z-index:2}
+.ctl{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.led{position:absolute;right:4px;top:0;width:5px;height:5px;border-radius:50%;background:#8fb4ff;box-shadow:0 0 5px #8fb4ff}
+.cb{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:600 10px "Archivo";color:#3e4470;
+  background:conic-gradient(from 200deg,#f6f7fd,#adb3d2,#eceff9,#959cc0,#f6f7fd);box-shadow:0 0 0 1.5px rgba(40,50,130,.35),0 2px 3px rgba(25,30,70,.3)}
+.wt{display:flex;gap:9px;margin-top:8px}
+.spk{width:22px;height:8px;background:radial-gradient(circle,rgba(40,50,130,.55) 1px,transparent 1.4px) 0 0/4.4px 4px}
+.dial{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,transparent 0 19px,rgba(0,0,0,.14) 19.5px,transparent 21px),conic-gradient(from 210deg,#f6f7fd,#a3aacd,#eaedf8,#9198bd,#f2f4fc,#aab1d2,#f6f7fd);box-shadow:0 0 0 1.5px rgba(40,50,130,.35),0 3px 5px rgba(25,30,70,.3)}
+.cb.mid{width:34px;height:34px}
+.pair{display:flex;gap:6px}
+.pill{font:600 7px "Archivo";color:#3e4470;width:34px;height:14px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(180deg,#f6f7fd,#b2b8d6);box-shadow:0 0 0 1px rgba(40,50,130,.3)}
+.focus{position:absolute;left:50%;top:50%;width:36%;height:36%;transform:translate(-50%,-50%);animation:af 1s steps(2) infinite;z-index:2}
+.focus i{position:absolute;width:13px;height:13px;border:2px solid #9dff7a}
+.focus i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.focus i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.focus i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.focus i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+@keyframes af{50%{opacity:.3}}
+.under{display:flex;justify-content:space-between;align-items:flex-start;margin-top:-2px}
+/* lilac system window */
+.win{background:var(--lil2);border:1.5px solid #9aa3e6;border-radius:10px;overflow:hidden;box-shadow:0 12px 24px -16px rgba(40,50,130,.5),inset 0 0 0 1px rgba(255,255,255,.7)}
+.wt-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:linear-gradient(180deg,#dde3fd,#bcc5f4);border-bottom:1.5px solid #9aa3e6;font:600 12px "Archivo";color:#2c3270;letter-spacing:.01em}
+.wt-bar i{font-style:normal;width:18px;height:16px;display:grid;place-items:center;border:1px solid #7f88d6;border-radius:3px;background:#f2f4ff;font-size:9px}
+.wbody{padding:14px}
+.okbtn{display:inline-flex;margin-top:12px;min-height:34px;padding:4px 26px;border-radius:4px;border:1.5px solid #7f88d6;background:#f7f8ff;font:600 13px "Archivo";color:#2c3270;box-shadow:inset -2px -2px 0 #d3d9fb}
 </style>
 
 <style>
-.drop{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d8d8d8;cursor:pointer;padding:12px}
+.drop{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#eef2ff;cursor:pointer;padding:12px;background:radial-gradient(circle at 50% 42%,#40465f,#20243a)}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.drop .t{font:22px/1 VT323,monospace;color:var(--stamp)}
-.drop.hover{background:#26272a}
-.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
-.frames button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
-.frames img{width:100%;aspect-ratio:4/3;object-fit:cover;border:3px solid var(--rust);display:block}
-.frames span{font:13px "Courier Prime",monospace;color:var(--rust)}
-.frames button:focus-visible img{outline:3px solid var(--stamp)}
+.drop .t{font:26px/1 VT323,monospace;color:#c3cbff}
+.drop p{margin:6px 0 0;font:16px/1.3 VT323,monospace;opacity:.8}
+.drop.hover{background:#3a4170}
+.roll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.roll button{all:unset;display:block;aspect-ratio:1;border-radius:4px;overflow:hidden;cursor:pointer;background:#ccc;box-shadow:0 0 0 1px #9aa3e6}
+.roll button img{width:100%;height:100%;object-fit:cover;display:block}
+.roll button:focus-visible,.roll button:hover{outline:2.5px solid var(--hot);outline-offset:2px}
 </style>
 <section class="step on" id="s-upload" aria-label="Upload">
+  <h1 class="chrome" style="font-size:31px;margin-top:10px">What was this shot on?</h1>
   <div>
-    <p class="lbl" style="margin:6px 0 10px">step one</p>
-    <h1 style="font-size:46px">What was this shot on?</h1>
+<div class="stage"><span class="cd" aria-hidden="true"></span><svg class="star s1" aria-hidden="true"><use href="#star"/></svg><svg class="star s2" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="charm" viewBox="0 0 60 120" aria-hidden="true"><use href="#charm"/></svg><div class="camwrap"><span class="shutter" aria-hidden="true"></span><span class="power" aria-hidden="true"></span>
+    <div class="cam"><div class="bez"><div class="lcd"><label class="drop" id="drop"><input type="file" id="file" accept="image/*" aria-label="Choose a photo"><div><div class="t">▶ PLAY</div><p>tap to add a photo</p></div></label><div class="osd" aria-hidden="true"><span>AUTO</span><span>7.2M<span class="bat"></span></span></div></div></div><div class="ctl" aria-hidden="true"><span class="led"></span><div class="wt"><span class="cb">W</span><span class="cb">T</span></div><span class="spk"></span><div class="dial"><span class="cb mid">OK</span></div><div class="pair"><span class="pill">MENU</span><span class="pill">▶</span></div></div></div><span class="brandmark" aria-hidden="true">Shot·On</span></div></div>
+    <div class="under"><p class="cap"><b>01</b>Your photo</p><span class="oval">Instagram screenshots OK</span></div>
   </div>
-  <div class="cam" style="margin-bottom:12px">
-    <div class="lcd">
-      <label class="drop" id="drop"><input type="file" id="file" accept="image/*" aria-label="Choose a photo">
-        <div><div class="t">▶ PLAY</div><p style="margin:8px 0 2px;font-weight:500;color:#eee">Tap to add a photo</p><p style="margin:0;font-size:13px;color:#999">screenshots from Instagram work too</p></div>
-      </label>
-      <span class="brand">SHOT ON</span>
-    </div>
-    <div class="ctl" aria-hidden="true"><span class="rec"></span><i></i><i></i><div class="pad"><span>OK</span></div><i></i></div>
-  </div>
-  <div>
-    <p class="lbl" style="margin:0 0 12px">or try a camera roll sample</p>
-    <div class="frames" id="samples"></div>
-  </div>
+  <div class="win"><div class="wt-bar"><span>camera_roll.exe</span><i aria-hidden="true">✕</i></div><div class="wbody"><div class="roll" id="samples"></div><p class="small" style="margin:10px 0 0">No photo handy? Tap one of these.</p></div></div>
 </section>
 
 <style>
-.specs{margin:0;padding:0;list-style:none;font:16px/1.6 "Courier Prime",monospace}
-.specs b{font-weight:700}
-.specs li{opacity:0;animation:in .4s ease-out forwards}
+.specs{margin:0;padding:0;list-style:none}
+.specs li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #bfc6ef;opacity:0;animation:in .35s ease-out forwards;font-size:15px}
+.specs b{font-weight:400;color:var(--soft)}
 @keyframes in{to{opacity:1}}
+.prog{height:16px;border:1.5px solid #7f88d6;border-radius:3px;background:#fff;padding:2px;margin:0 0 12px;overflow:hidden}
+.prog i{display:block;height:100%;width:100%;background:repeating-linear-gradient(90deg,#9aa6f0 0 10px,transparent 10px 13px);animation:load 2.4s steps(14) infinite;transform-origin:left}
+@keyframes load{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 </style>
 <section class="step" id="s-read" aria-label="Analyzing" aria-live="polite">
-  <div><p class="lbl" style="margin:6px 0 10px">developing</p><h1 style="font-size:40px">Reading the look…</h1></div>
-  <div class="cam silver"><div class="lcd"><img id="r-img" alt="Your photo"><div class="scan"></div><span class="date" id="r-date"></span></div>
-    <div class="ctl" aria-hidden="true"><span class="rec"></span><i></i><i></i><div class="pad"><span>OK</span></div><i></i></div></div>
-  <p class="small mono" style="margin:0" id="r-status">Loading the model…</p>
-  <ul class="specs" id="r-tags"></ul>
+  <h1 class="chrome" style="font-size:31px;margin-top:10px">Reading the look…</h1>
+  <div>
+<div class="stage"><span class="cd" aria-hidden="true"></span><svg class="star s1" aria-hidden="true"><use href="#star"/></svg><svg class="star s2" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="charm" viewBox="0 0 60 120" aria-hidden="true"><use href="#charm"/></svg><div class="camwrap"><span class="shutter" aria-hidden="true"></span><span class="power" aria-hidden="true"></span>
+    <div class="cam"><div class="bez"><div class="lcd"><img id="r-img" alt="Your photo"><div class="focus" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="osd" aria-hidden="true"><span>AF</span><span>ISO 100<span class="bat"></span></span></div><span class="date" id="r-date"></span></div></div><div class="ctl" aria-hidden="true"><span class="led"></span><div class="wt"><span class="cb">W</span><span class="cb">T</span></div><span class="spk"></span><div class="dial"><span class="cb mid">OK</span></div><div class="pair"><span class="pill">MENU</span><span class="pill">▶</span></div></div></div><span class="brandmark" aria-hidden="true">Shot·On</span></div></div>
+    <div class="under"><p class="cap"><b>02</b>Focusing</p><span class="oval">61 measurements</span></div>
+  </div>
+  <div class="win"><div class="wt-bar"><span>analyzing.exe</span><i aria-hidden="true">✕</i></div><div class="wbody"><div class="prog"><i></i></div><p class="small" id="r-status" style="margin:0 0 8px">Loading…</p><ul class="specs" id="r-tags"></ul></div></div>
 </section>
 
 <style>
-.hero{position:relative;padding-bottom:96px}
-.chip{position:absolute;left:-4px;bottom:0;width:150px;background:#faf9f5;padding:8px 8px 10px;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transform:rotate(-3deg)}
-.chip .sw{height:88px;background:#777}
-.chip b{display:block;font:15px "Archivo Black",sans-serif;margin-top:8px;letter-spacing:0}
-.chip span{font:12px "Courier Prime",monospace}
-.pct{position:absolute;right:4px;bottom:4px;font:64px/1 "Archivo Black",sans-serif;letter-spacing:-2px}
-.bar{height:6px;background:rgba(0,0,0,.12)}.bar i{display:block;height:100%;width:0;background:var(--rust);transition:width .9s ease-out}
-.rest{font:15px/1.9 "Courier Prime",monospace;margin:0;padding:0;list-style:none}
-.rest li{display:flex;justify-content:space-between;border-top:1px dashed rgba(0,0,0,.3)}
+.era{margin:0;display:inline-block}
+.era b{font-weight:600}
+.namerow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:12px}
+.pct{font:34px/1 "Krona One";letter-spacing:-.06em;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:#dfe2f0;margin-top:14px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.1)}
+.bar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#d6dcfb,#c6e3f7,#b9c2f6,#8f9ae6,#4f5bd5);transition:width .9s ease-out}
+.disc{display:flex;align-items:center;gap:14px;margin-top:16px}
+.disc .sw{position:relative;width:64px;height:64px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 6px 12px -6px rgba(40,50,120,.5)}
+.disc .sw::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,rgba(255,255,255,.0),rgba(255,255,255,.45),rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0))}
+.disc .sw::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:var(--pearl);box-shadow:0 0 0 3px rgba(255,255,255,.6),inset 0 0 0 1px rgba(0,0,0,.15)}
+.nb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+.nb a{color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.nb .pc{border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px #9aa3e6}
+.nb a:hover .pc,.nb a:focus-visible .pc{outline:2.5px solid var(--hot);outline-offset:2px}
+.nb i{display:block;aspect-ratio:1;background:#ddd no-repeat}
+.nb span{font:600 10px/1.3 "Archivo";letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.prof{display:flex;flex-direction:column;gap:22px}
+.pr{display:grid;grid-template-columns:7.2em 1fr;gap:12px;align-items:center;font-size:14px}
+.pr .tr{position:relative;height:6px;border-radius:3px;background:linear-gradient(180deg,#cfd4e8,#f4f6fc);box-shadow:inset 0 1px 2px rgba(0,0,0,.15);margin:8px 0 14px}
+.pr .tr::before{content:"";position:absolute;left:50%;top:-4px;height:14px;width:1px;background:#9ea5c8}
+.pr .tr em{position:absolute;top:11px;font-size:11px;color:var(--soft);font-style:normal}
+.dot{display:inline-block;vertical-align:-3px}
+.dot.you{width:18px;height:18px}
+.dot.fam{width:14px;height:14px;border-radius:50%;background:conic-gradient(from 200deg,#f6f7fd,#a3aacd,#eaedf8,#9198bd,#f6f7fd);box-shadow:0 0 0 1px rgba(50,60,120,.5),0 1px 3px rgba(0,0,0,.3)}
+.pr .dot{position:absolute;top:50%;transform:translate(-50%,-50%);transition:left .8s ease-out}
+.why{margin:0;font-size:15px;line-height:1.55;color:#262b55}
+.why b{font-weight:600;color:var(--hot)}
+.rest{margin:0;padding:0;list-style:none}
+.rest li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rest b{font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
 </style>
 <section class="step" id="s-family" aria-label="Camera family">
-  <div class="hero">
-    <div class="cam"><div class="lcd"><img id="f-img" alt="Your photo"><span class="date" id="f-date"></span></div>
-      <div class="ctl" aria-hidden="true"><span class="rec"></span><i></i><i></i><div class="pad"><span>OK</span></div><i></i></div></div>
-    <div class="chip"><div class="sw" id="f-sw"></div><b>SHOT ON</b><span id="f-hex"></span></div>
-    <div class="pct" id="f-pct"></div>
+  <div>
+<div class="stage"><span class="cd" aria-hidden="true"></span><svg class="star s1" aria-hidden="true"><use href="#star"/></svg><svg class="star s2" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="charm" viewBox="0 0 60 120" aria-hidden="true"><use href="#charm"/></svg><div class="camwrap"><span class="shutter" aria-hidden="true"></span><span class="power" aria-hidden="true"></span>
+    <div class="cam"><div class="bez"><div class="lcd"><img id="f-img" alt="Your photo"><div class="osd" aria-hidden="true"><span>▶ 100-0001</span><span><span class="bat"></span></span></div><div class="res" id="f-osd"></div><span class="date" id="f-date" hidden></span></div></div><div class="ctl" aria-hidden="true"><span class="led"></span><div class="wt"><span class="cb">W</span><span class="cb">T</span></div><span class="spk"></span><div class="dial"><span class="cb mid">OK</span></div><div class="pair"><span class="pill">MENU</span><span class="pill">▶</span></div></div></div><span class="brandmark" aria-hidden="true">Shot·On</span></div></div>
+    <div class="under"><p class="cap"><b>03</b>Playback</p><span class="oval era" id="f-era"></span></div>
   </div>
   <div>
-    <p class="lbl" style="margin:0 0 8px">looks most like</p>
-    <h2 style="font-size:52px" id="f-name"></h2>
-    <div class="bar" style="margin-top:14px"><i id="f-bar"></i></div>
+    <p class="cap" id="f-lbl">Closest look</p>
+    <div class="namerow"><h2 class="chrome" style="font-size:30px" id="f-name"></h2><div class="pct chrome" id="f-pct"></div></div>
+    <div class="bar"><i id="f-bar"></i></div>
+    <div class="disc"><span class="sw" id="f-sw"></span><div><p class="cap" style="margin-bottom:2px">Average color</p><span id="f-hex" style="font:19px VT323,monospace"></span></div></div>
   </div>
-  <ul class="specs" id="f-cap"></ul>
-  <p style="margin:0;color:var(--soft)" id="f-blurb"></p>
-  <div><p class="lbl" style="margin:0 0 6px">also close</p><ul class="rest" id="f-rest"></ul></div>
-  <button id="go-models">See the 3 closest cameras</button>
+  <p style="margin:0" id="f-blurb"></p>
+  <ul class="specs" id="f-cap" style="margin-top:-8px"></ul>
+  <div><div class="sec"><p class="cap"><b>04</b>Photos most like yours</p><span class="small">Tap for source</span></div><div class="nb" id="f-nb"></div></div>
+  <div class="win"><div class="wt-bar"><span>look_settings.exe</span><i aria-hidden="true">✕</i></div><div class="wbody"><div class="prof" id="f-prof"></div><p class="small" style="margin:12px 0 0"><svg class="dot you"><use href="#star"/></svg> Your photo &nbsp; <span class="dot fam"></span> <span id="f-proflbl">Typical</span></p></div></div>
+  <div class="win"><div class="wt-bar"><span>why_this_match.txt</span><i aria-hidden="true">✕</i></div><div class="wbody"><div class="why" id="f-why"></div><button class="okbtn" type="button" onclick="document.getElementById('go-models').click()">OK</button></div></div>
+  <div><p class="cap" style="margin-bottom:4px"><b>05</b>Also close</p><ul class="rest" id="f-rest"></ul></div>
+  <button class="pink" id="go-models">See the 3 closest cameras</button>
 </section>
 
 <style>
-.models{display:flex;flex-direction:column;gap:30px}
-.m{display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:center}
-.m:nth-child(even){grid-template-columns:1fr 44%}
-.m:nth-child(even) .ph{order:2;transform:rotate(2.5deg)}
-.m .ph{transform:rotate(-2.5deg)}
-.m img{width:100%;aspect-ratio:4/3;object-fit:cover;border:4px solid var(--rust);display:block;background:#ccc}
-.m h3{font-size:24px;letter-spacing:-.5px}
-.m .n{font:24px/1 VT323,monospace;color:var(--rust);display:block;margin-bottom:6px}
-.m p{margin:8px 0 0;font:14px/1.5 "Courier Prime",monospace}
-.m a{color:var(--ink)}
-.note{background:var(--olive);padding:14px 16px;font-size:13px;transform:rotate(-1deg)}
+.models{display:flex;flex-direction:column;gap:16px}
+.m{position:relative;display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.m .ph{position:relative;border-radius:4px;overflow:visible}
+.m .ph i{border-radius:4px;box-shadow:0 0 0 1px #9aa3e6}
+.m img,.m .tb{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#ddd no-repeat}
+.m:first-child .ph::after{content:"";position:absolute;right:-10px;top:-10px;width:28px;height:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.45' stop-color='%23c3c8de'/%3E%3Cstop offset='.55' stop-color='%237d84ad'/%3E%3Cstop offset='1' stop-color='%23eaedf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 1c1.2 9.5 5.6 16.4 19 19-13.4 2.6-17.8 9.5-19 19-1.2-9.5-5.6-16.4-19-19 13.4-2.6 17.8-9.5 19-19z' fill='url(%23g)' stroke='%237d84ad' stroke-width='.8'/%3E%3C/svg%3E") center/contain no-repeat}
+.m h3{font-size:17px}
+.m .n{display:block;font:600 11px "Archivo";letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.m:first-child .n{color:var(--hot)}
+.m p{margin:8px 0 0;font-size:13px;color:var(--soft)}
+.note{margin:0;font-size:13px;line-height:1.55;color:#3e4470}
 .actions{display:flex;gap:10px}.actions>*{flex:1}
 </style>
 <section class="step" id="s-models" aria-label="Top 3 cameras">
-  <div><p class="lbl" style="margin:6px 0 10px" id="m-fam"></p><h1 style="font-size:42px">Shoot this look with</h1></div>
+  <div><p class="cap" id="m-fam" style="margin:10px 0 10px"></p><h1 class="chrome" style="font-size:30px">Shoot this look with</h1></div>
   <div class="models" id="m-list"></div>
-  <p class="note">Sample shots from Wikimedia Commons (free licenses). Demo build trained on about 2,200 photo crops, so treat the match as a starting point.</p>
-  <div class="actions"><button class="ghost" id="back-fam">Back</button><button id="again">New photo</button></div>
+  <div class="win"><div class="wt-bar"><span>read_me.txt</span><i aria-hidden="true">✕</i></div><div class="wbody"><p class="note">Sample shots come from Wikimedia Commons under free licenses. Matches come from 800 camera-labeled photos. On photos it hadn’t seen, it named the era (digicam, early iPhone, modern phone) correctly about 3 times in 4 and the exact digicam brand almost half the time, even after shrinking and recompressing photos the way Instagram does. Read the brand as the closest look, not proof.</p></div></div>
+  <div class="actions"><button id="back-fam">Back</button><button class="pink" id="again">New photo</button></div>
 </section>
 
 <p id="err" role="alert" style="display:none;margin:0 22px 22px;color:var(--rust);font-weight:500"></p>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script src="look.js"></script>
 <script>
 {
 const FAM = {
-  sony_cybershot: {name:"Sony Cyber-shot", blurb:"Sony’s point-and-shoot line, from the everyday W series to the touchscreen N series.",
+  old_iphone: {name:"Early iPhone", short:"iPhone", brand:false, blurb:"The first iPhones, 3G to 5s era. Small sensors, soft detail and gentle color, a look people now chase on purpose.",
+    models:[]},
+  modern_phone: {name:"A modern phone", short:"Phone", brand:false, blurb:"Clean, sharp and heavily processed. This looks like a recent smartphone photo, not a digicam.", models:[]},
+  sony_cybershot: {name:"Sony Cyber-shot", short:"SONY", blurb:"Sony’s point-and-shoot line, from the everyday W series to the touchscreen N series.",
     models:[["Cyber-shot DSC-W30","sony-dsc-w30","https://commons.wikimedia.org/wiki/File:0482_-_Palermo_-_Cattedrale_-_Foto_Giovanni_Dall%27Orto_28-Sept-2006.jpg"],
             ["Cyber-shot DSC-W55","sony-dsc-w55","https://commons.wikimedia.org/wiki/File:-babiesgolden.JPG"],
             ["Cyber-shot DSC-N2","sony-dsc-n2","https://commons.wikimedia.org/wiki/File:08915_at_Colne_Valley_Railway.jpg"]]},
-  canon_ixus: {name:"Canon IXUS", blurb:"Canon’s slim pocket compacts (sold as PowerShot ELPH in the US). A go-to for the classic flash-and-go digicam feel.",
+  canon_ixus: {name:"Canon IXUS", short:"IXUS", blurb:"Canon’s slim pocket compacts (sold as PowerShot ELPH in the US). A go-to for the classic flash-and-go digicam feel.",
     models:[["IXUS 70","canon-digital-ixus-70","https://commons.wikimedia.org/wiki/File:1170_Sacramento_Street,_San_Francisco_(December_2007).jpg"],
             ["IXUS 60","canon-digital-ixus-60","https://commons.wikimedia.org/wiki/File:1100_Jahre_alte_Platane_in_Ohrid,_Makedonien.JPG"],
             ["IXUS 870 IS","canon-digital-ixus-870-is","https://commons.wikimedia.org/wiki/File:1_Hanover_Square_002.JPG"]]},
-  fuji_finepix: {name:"Fujifilm FinePix", blurb:"Fuji’s everyday point-and-shoots. People often reach for them for Fuji’s own take on color.",
+  fuji_finepix: {name:"Fujifilm FinePix", short:"FUJI", blurb:"Fuji’s everyday point-and-shoots. People often reach for them for Fuji’s own take on color.",
     models:[["FinePix J10","fujifilm-finepix-j10","https://commons.wikimedia.org/wiki/File:2_pulk_art3a.JPG"],
             ["FinePix Z10fd","fujifilm-finepix-z10fd","https://commons.wikimedia.org/wiki/File:2012_Wien_0019_(6836135555).jpg"],
             ["FinePix A350","fujifilm-finepix-a350","https://commons.wikimedia.org/wiki/File:Acknowledgement_plaque,_Merced_County_Veterans_Memorial,_California_-_20060409.jpg"]]},
-  nikon_coolpix: {name:"Nikon Coolpix", blurb:"Nikon’s long-running compact line, from tiny pocket cams to big-zoom bridge cameras.",
+  nikon_coolpix: {name:"Nikon Coolpix", short:"NIKON", blurb:"Nikon’s long-running compact line, from tiny pocket cams to big-zoom bridge cameras.",
     models:[["Coolpix L820","nikon-coolpix-l820","https://commons.wikimedia.org/wiki/File:003_Великомучениця_Віра,_Надія,_Любов_та_матір_Софія.JPG"],
             ["Coolpix L310","nikon-coolpix-l310","https://commons.wikimedia.org/wiki/File:Alin_Gomoi.JPG"],
             ["Coolpix B600","nikon-coolpix-b600","https://commons.wikimedia.org/wiki/File:160_LO_Warszawa.jpg"]]}
@@ -181,22 +265,20 @@ const $=id=>document.getElementById(id);
 const steps=["s-upload","s-read","s-family","s-models"];
 const show=id=>{steps.forEach(s=>$(s).classList.toggle("on",s===id));window.scrollTo(0,0)};
 const err=msg=>{$("err").textContent=msg;$("err").style.display=msg?"block":"none"};
+const FLAT=location.hostname.endsWith("github.io");
+const SP=n=>(FLAT?"":"samples/")+n+".jpg",MP=n=>(FLAT?"":"model/")+n;
 const famOf=label=>FAM[label]||{name:label.replace(/_/g," "),blurb:"",models:[]};
 const brandOf=f=>f.name.split(" ")[0];
 const d=new Date();const stamp=`'${String(d.getFullYear()).slice(2)} ${d.getMonth()+1} ${d.getDate()}`;
 
-let modelP=null;
-const loadScript=src=>new Promise((ok,no)=>{if(window.TM_WEIGHTS)return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-async function loadModel(){
-  const [mj,md]=await Promise.all(["model.json","metadata.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.blob()})));
-  await loadScript("weights.js");
-  const bin=Uint8Array.from(atob(window.TM_WEIGHTS),c=>c.charCodeAt(0));
-  return tmImage.loadFromFiles(new File([mj],"model.json"),new File([bin],"weights.bin"),new File([md],"metadata.json"));
-}
-const getModel=()=>modelP||(modelP=loadModel().catch(e=>{modelP=null;throw e}));
-
-$("samples").innerHTML=SAMPLES.map((s,i)=>`<button type="button" data-s="${s}" aria-label="Try sample photo ${i+1}"><img src="${s}.jpg" alt=""><span>(${i+1})</span></button>`).join("");
-$("samples").addEventListener("click",e=>{const b=e.target.closest("button");if(b)start(`${b.dataset.s}.jpg`)});
+let LOOK=null,lookP=null;
+const getLook=()=>lookP||(lookP=fetch(FLAT?"look.json":"data/look.json").then(r=>{if(!r.ok)throw new Error("look");return r.json()}).then(j=>{
+  LOOK=j;j.sw=j.w.map(v=>Math.sqrt(v));j.z=j.items.map(it=>it.x.map((v,k)=>(v-j.mean[k])/(j.std[k]||1)*j.sw[k]));
+  j.range=j.mean.map((_,k)=>{const v=j.items.map(it=>it.x[k]).sort((a,b)=>a-b);return [v[Math.floor(v.length*.05)],v[Math.floor(v.length*.95)]]});
+  const avg={};j.items.forEach(it=>{const a=avg[it.f]||(avg[it.f]={n:0,s:new Array(34).fill(0)});a.n++;it.x.forEach((v,k)=>a.s[k]+=v)});
+  j.avg=Object.fromEntries(Object.entries(avg).map(([f,a])=>[f,a.s.map(v=>v/a.n)]));return j}).catch(e=>{lookP=null;throw e}));
+$("samples").innerHTML=SAMPLES.map((s,i)=>`<button type="button" data-s="${s}" aria-label="Try sample photo ${i+1}"><img src="${SP(s)}" alt=""></button>`).join("");
+$("samples").addEventListener("click",e=>{const b=e.target.closest("button");if(b)start(SP(b.dataset.s))});
 $("file").addEventListener("change",e=>{const f=e.target.files[0];if(f)readFile(f);e.target.value=""});
 const drop=$("drop");
 ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("hover")}));
@@ -210,67 +292,138 @@ function look(img){
   for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2];R+=r;G+=g;B+=b;const l=.299*r+.587*g+.114*b;L.push(l);const mx=Math.max(r,g,b),mn=Math.min(r,g,b);S+=mx?(mx-mn)/mx:0}
   const n=L.length;R/=n;G/=n;B/=n;S/=n;const mean=L.reduce((a,b)=>a+b,0)/n;const sd=Math.sqrt(L.reduce((a,b)=>a+(b-mean)**2,0)/n);
   const hex="#"+[R,G,B].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
-  return {hex,rows:[["tone",R-B>12?"warm":B-R>12?"cool":"neutral"],["exposure",mean>150?"bright":mean<85?"dark, moody":"mid"],["contrast",sd>62?"high":sd<38?"soft":"balanced"],["color",S>.42?"saturated":S<.2?"muted":"natural"]]};
+  return {hex,m:{warmth:R-B,brightness:mean,contrast:sd,saturation:S},rows:[["tone",R-B>12?"warm":B-R>12?"cool":"neutral"],["exposure",mean>150?"bright":mean<85?"dark, moody":"mid"],["contrast",sd>62?"high":sd<38?"soft":"balanced"],["color",S>.42?"saturated":S<.2?"muted":"natural"]]};
 }
-const specRows=(el,rows)=>{el.innerHTML="";rows.forEach(([k,v],i)=>{const li=document.createElement("li");li.style.animationDelay=(i*.25)+"s";const b=document.createElement("b");b.textContent=k+": ";li.append(b,v);el.appendChild(li)})};
+const specRows=(el,rows)=>{el.innerHTML="";rows.forEach(([k,v],i)=>{const li=document.createElement("li");li.style.animationDelay=(i*.25)+"s";const b=document.createElement("b");b.textContent=k[0].toUpperCase()+k.slice(1);li.append(b,v);el.appendChild(li)})};
 
-async function predictCrops(model,img){
-  const w=img.naturalWidth,h=img.naturalHeight,s=Math.floor(Math.min(w,h)/2),sum={};
-  const spots=[[.25,.25],[.75,.25],[.25,.75],[.75,.75]];
-  for(const [fx,fy] of spots){
-    const x=Math.max(0,Math.min(w-s,Math.round(w*fx-s/2))),y=Math.max(0,Math.min(h-s,Math.round(h*fy-s/2)));
-    const c=document.createElement("canvas");c.width=c.height=224;c.getContext("2d").drawImage(img,x,y,s,s,0,0,224,224);
-    for(const p of await model.predict(c)){const k=p.className.trim();sum[k]=(sum[k]||0)+p.probability/spots.length}
+const MODERN="modern_phone",OLDIP="old_iphone",DIGI=["canon_ixus","sony_cybershot","fuji_finepix","nikon_coolpix"];
+const ERA={modern_phone:"a modern phone",old_iphone:"an early iPhone"};
+const short=f=>f.short||f.name.split(" ").slice(-1)[0];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function pretty(m){
+  let t=m.replace(/-/g," ");
+  t=t.replace(/^Canon Digital IXUS (.*)$/,"Canon IXUS $1").replace(/^Sony (?:Cyber shot )?DSC (\S+)(.*)$/,"Sony Cyber-shot DSC-$1$2")
+     .replace(/^Fujifilm FinePix/i,"Fujifilm FinePix").replace(/^iPhone/,"Apple iPhone").replace(/ IS$/," IS");
+  return t;
+}
+// k nearest neighbors over the standardized look features
+function neighbors(x,k,only){
+  const z=x.map((v,i)=>(v-LOOK.mean[i])/(LOOK.std[i]||1)*LOOK.sw[i]);
+  const d=[];LOOK.items.forEach((it,i)=>{if(only&&!only.includes(it.f))return;let s=0;const zi=LOOK.z[i];for(let j=0;j<z.length;j++){const q=z[j]-zi[j];s+=q*q}d.push([Math.sqrt(s),i])});
+  d.sort((a,b)=>a[0]-b[0]);return d.slice(0,k).map(([dist,i])=>({it:LOOK.items[i],i,w:1/(dist+.5)}));
+}
+// small neural network (3 averaged) trained on the 61 look measurements
+function mlp(x){
+  const z=x.map((v,i)=>(v-LOOK.mean[i])/(LOOK.std[i]||1)),acc=new Array(LOOK.classes.length).fill(0);
+  for(const n of LOOK.nets){
+    const h=n.b1.map((b,j)=>{let s=b;for(let i=0;i<z.length;i++)s+=z[i]*n.W1[i][j];return s>0?s:0});
+    const o=n.b2.map((b,k)=>{let s=b;for(let j=0;j<h.length;j++)s+=h[j]*n.W2[j][k];return s});
+    const mx=Math.max(...o),e=o.map(v=>Math.exp(v-mx)),t=e.reduce((a,b)=>a+b,0);e.forEach((v,k)=>acc[k]+=v/t/LOOK.nets.length);
   }
-  return Object.entries(sum).map(([className,probability])=>({className,probability}));
+  return LOOK.classes.map((c,k)=>({className:c,probability:acc[k]})).sort((a,b)=>b.probability-a.probability);
+}
+const share=nb=>{const t={},tot=nb.reduce((a,n)=>a+n.w,0);nb.forEach(n=>t[n.it.f]=(t[n.it.f]||0)+n.w/tot);return Object.entries(t).map(([className,probability])=>({className,probability})).sort((a,b)=>b.probability-a.probability)};
+
+function whyText(fam,x,nb){
+  const f=famOf(fam),agree=nb.filter(n=>n.it.f===fam).length,out=[];
+  const who=fam===MODERN?"modern phones":fam===OLDIP?"early iPhones":esc(f.name)+" cameras";
+  out.push(`<b>${agree} of the ${nb.length}</b> photos most like yours were shot on ${who}.`);
+  const a=LOOK.avg[fam];
+  if(a){
+    const warm=v=>v[0]-v[2],d=[];
+    const cmp=(v,ref,th,more,less)=>v-ref>th?more:ref-v>th?less:null;
+    [cmp(warm(x),warm(a),.025,"warmer","cooler"),cmp(x[26],a[26],.03,"higher in contrast","softer in contrast"),
+     cmp(x[6],a[6],.04,"more saturated","more muted"),cmp(x[27],a[27],.6,"sharper","softer in detail"),cmp(x[24],a[24],.02,"brighter in the highlights",null)]
+     .forEach(v=>v&&d.push(v));
+    out.push(d.length?`Next to a typical ${fam===MODERN?"modern phone":fam===OLDIP?"early iPhone":esc(f.name)} photo, yours is <b>${d.slice(0,2).join(" and ")}</b>.`
+                     :`Its color, contrast and detail sit right around a typical ${fam===MODERN?"modern phone":fam===OLDIP?"early iPhone":esc(f.name)} photo.`);
+  }
+  return out.join(" ");
+}
+
+const SPR={per:200,cols:20,size:160};
+function thumb(el,it,i){
+  const sheet=Math.floor(i/SPR.per),k=i%SPR.per,col=k%SPR.cols,row=Math.floor(k/SPR.cols),rows=SPR.per/SPR.cols;
+  el.style.backgroundImage=`url(${FLAT?"":"data/"}thumbs-${sheet}.jpg)`;
+  el.style.backgroundSize=`${SPR.cols*100}% ${rows*100}%`;
+  el.style.backgroundPosition=`${col/(SPR.cols-1)*100}% ${row/(rows-1)*100}%`;
 }
 
 let last=null;
 async function start(src){
   err("");show("s-read");
   ["r-img","f-img"].forEach(i=>$(i).src=src);["r-date","f-date"].forEach(i=>$(i).textContent=stamp);
-  $("r-tags").innerHTML="";$("r-status").textContent="loading the model…";
+  $("r-tags").innerHTML="";$("r-status").textContent="Measuring color, contrast and detail…";
   const img=$("r-img");
   try{
     await (img.complete&&img.naturalWidth?Promise.resolve():new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error("img"))}));
     const lk=look(img);specRows($("r-tags"),lk.rows);
-    const model=await getModel();
-    $("r-status").textContent="comparing against camera families…";
-    const [preds]=await Promise.all([predictCrops(model,img),new Promise(r=>setTimeout(r,1600))]);
-    preds.sort((a,b)=>b.probability-a.probability);
-    last={preds,lk};renderFamily();show("s-family");
-    requestAnimationFrame(()=>requestAnimationFrame(()=>$("f-bar").style.width=Math.round(preds[0].probability*100)+"%"));
+    await getLook();
+    $("r-status").textContent="Comparing with 800 camera-labeled photos…";
+    await new Promise(r=>setTimeout(r,60));
+    const x1=lookFeatures(img),{d:px,W:pw,H:ph}=lookFeatures.last,x=x1.concat(lookFeatures2(px,pw,ph));
+    const nbAll=neighbors(x,15),preds=mlp(x);
+    const dsum=preds.filter(p=>DIGI.includes(p.className)).reduce((a,p)=>a+p.probability,0);
+    const dg=preds.filter(p=>DIGI.includes(p.className)).map(p=>({className:p.className,probability:p.probability/dsum}));
+    await new Promise(r=>setTimeout(r,1200));
+    last={x,lk,nbAll,preds,dg};renderFamily();show("s-family");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$("f-bar").style.width=Math.round(last.main.probability*100)+"%"));
   }catch(e){
     console.error(e);show("s-upload");
-    err(e.message==="img"?"Couldn’t open that image. Try a JPG or PNG.":"The model didn’t load. Check your connection and try again.");
+    err(e.message==="img"?"Couldn’t open that image. Try a JPG or PNG.":"The camera data didn’t load. Check your connection and try again.");
   }
 }
 
 function renderFamily(){
-  const [top,...rest]=last.preds;const f=famOf(top.className);const pct=Math.round(top.probability*100);
-  $("f-name").textContent=f.name;$("f-pct").textContent=pct+"%";$("f-bar").style.width="0";$("f-blurb").textContent=f.blurb;
-  $("f-sw").style.background=last.lk.hex;$("f-hex").textContent=last.lk.hex.toUpperCase()+" · "+brandOf(f).toLowerCase();
-  specRows($("f-cap"),[["match",pct+"%"],...last.lk.rows]);
+  const {preds,dg,nbAll,x,lk}=last;
+  const eraP={digicam:0,[OLDIP]:0,[MODERN]:0};preds.forEach(p=>eraP[DIGI.includes(p.className)?"digicam":p.className]+=p.probability);
+  const era=Object.entries(eraP).sort((a,b)=>b[1]-a[1])[0][0];
+  const main=era==="digicam"?{className:dg[0].className,probability:dg[0].probability}:{className:era,probability:eraP[era]};
+  last.main=main;last.era=era;
+  const f=famOf(main.className),pct=Math.round(main.probability*100),df=famOf(dg[0].className);
+  $("f-era").innerHTML=`<b>${era==="digicam"?"Digicam era":era===MODERN?"Modern phone":"Early iPhone era"}</b>, ${Math.round(eraP[era]*100)}% sure`;
+  $("f-osd").innerHTML=`<span>${esc(short(f).toUpperCase())}</span><b>${pct}%</b>`;
+  $("f-lbl").textContent=era==="digicam"?"Closest look":"This looks like";
+  $("f-name").textContent=f.name;$("f-pct").textContent=pct+"%";$("f-bar").style.width="0";
+  $("f-blurb").textContent=era===MODERN?`${f.blurb} If you want the digicam version of this shot, the closest look is ${df.name}.`:f.blurb;
+  $("f-sw").style.background=lk.hex;$("f-hex").textContent=lk.hex.toUpperCase();
+  specRows($("f-cap"),lk.rows);
+  $("f-nb").innerHTML="";
+  nbAll.slice(0,6).forEach(n=>{const a=document.createElement("a");a.href=n.it.src||"#";a.target="_blank";a.rel="noopener";
+    const fr=document.createElement("div");fr.className="pc";const i=document.createElement("i");thumb(i,n.it,n.i);fr.appendChild(i);const sp=document.createElement("span");sp.textContent=pretty(n.it.m);a.append(fr,sp);$("f-nb").appendChild(a)});
+  $("f-why").innerHTML=whyText(main.className,x,nbAll);
+  const fa=LOOK.avg[main.className],warm=v=>v[0]-v[2];
+  $("f-proflbl").textContent="Typical "+f.name;
+  const dims=[["White balance",v=>warm(v),"cool","warm"],["Contrast",v=>v[26],"soft","hard"],["Saturation",v=>v[6],"low","high"],["Sharpness",v=>v[27],"soft","sharp"]];
+  const rg=k=>{const vals=LOOK.items.map(it=>k(it.x)).sort((a,b)=>a-b);return [vals[Math.floor(vals.length*.05)],vals[Math.floor(vals.length*.95)]]};
+  const pos=(v,[a,b])=>Math.max(2,Math.min(98,(v-a)/(b-a||1)*100));
+  $("f-prof").innerHTML=dims.map(([n,k,lo,hi])=>{const r=rg(k);return `<div class="pr"><span>${n}</span><div class="tr"><em style="left:0">${lo}</em><em style="right:0">${hi}</em><span class="dot fam" style="left:${pos(k(fa),r)}%"></span><svg class="dot you" style="left:${pos(k(x),r)}%"><use href="#star"/></svg></div></div>`}).join("");
+  $("go-models").textContent=era===MODERN?`See the closest digicams (${df.name})`:era===OLDIP?"See the closest iPhones":"See the 3 closest cameras";
   $("f-rest").innerHTML="";
-  rest.forEach(p=>{const li=document.createElement("li");const a=document.createElement("span");a.textContent=famOf(p.className).name;const b=document.createElement("b");b.textContent=Math.round(p.probability*100)+"%";li.append(a,b);$("f-rest").appendChild(li)});
+  const rest=(era==="digicam"?dg.slice(1):preds.filter(p=>p.className!==main.className));
+  rest.slice(0,4).forEach(p=>{const li=document.createElement("li");const a=document.createElement("span");a.textContent=famOf(p.className).name;const b=document.createElement("b");b.textContent=Math.round(p.probability*100)+"%";li.append(a,b);$("f-rest").appendChild(li)});
 }
 
 $("go-models").addEventListener("click",()=>{
-  const top=last.preds[0];const f=famOf(top.className);
-  $("m-fam").textContent=`${f.name} family · ${Math.round(top.probability*100)}% match`;
+  const fam=last.era===MODERN?last.dg[0].className:last.main.className,f=famOf(fam);
+  const nb=neighbors(last.x,40,[fam]),by={};
+  nb.forEach(n=>{const b=by[n.it.m]||(by[n.it.m]={w:0,best:n});b.w+=n.w});
+  const tot=Object.values(by).reduce((a,b)=>a+b.w,0);
+  const top=Object.entries(by).sort((a,b)=>b[1].w-a[1].w).slice(0,3);
+  $("m-fam").textContent=`${f.name} models closest to your photo`;
   $("m-list").innerHTML="";
-  f.models.forEach(([name,file,src],i)=>{
+  top.forEach(([m,b],i)=>{
     const el=document.createElement("article");el.className="m";
-    el.innerHTML=`<div class="ph"><img alt="Sample photo shot on this camera"></div><div><span class="n">No.${i+1}${i===0?" closest":""}</span><h3></h3><p>sample shot · <a class="src" target="_blank" rel="noopener">source</a><br><a class="buy" target="_blank" rel="noopener">find it used ↗</a></p></div>`;
-    el.querySelector("img").src=`${file}.jpg`;el.querySelector("h3").textContent=`${brandOf(f)} ${name}`;
-    el.querySelector(".src").href=src;el.querySelector(".buy").href=`https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(brandOf(f)+" "+name)}`;
+    el.innerHTML=`<div class="ph"><i class="tb"></i></div><div><span class="n">${String(i+1).padStart(2,"0")} ${i===0?"Closest match":"Also close"}, ${Math.round(b.w/tot*100)}%</span><h3></h3><p><a class="buy" target="_blank" rel="noopener">Find it used</a> &nbsp; <a class="src" target="_blank" rel="noopener">Photo source</a></p></div>`;
+    thumb(el.querySelector(".tb"),b.best.it,b.best.i);el.querySelector("h3").textContent=pretty(m);
+    el.querySelector(".src").href=b.best.it.src||"#";el.querySelector(".buy").href=`https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(pretty(m))}`;
     $("m-list").appendChild(el);
   });
   show("s-models");
 });
 $("back-fam").addEventListener("click",()=>show("s-family"));
 $("again").addEventListener("click",()=>{err("");show("s-upload")});
-getModel().catch(()=>{});
+getLook().catch(()=>{});
 }
 </script>
 </body>
